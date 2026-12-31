@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.0.1 — 2026-12-31
+
+### Changed
+
+- README aligned with `gre/geoip` 3.x and Greip API v2.
+- Dependabot PRs now routed to maintainers; scheduled version updates disabled (security updates only).
+
 ## 3.0.0 — 2026-03-19
 
 ### Breaking
