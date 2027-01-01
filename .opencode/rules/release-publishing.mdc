@@ -1,0 +1,35 @@
+---
+description: Release, version bump, and automated publishing workflow for this repository
+alwaysApply: true
+---
+
+# Release and publishing
+
+This repository publishes the `gre/geoip` Composer package to Packagist. Default branch: `master`.
+
+## Trigger
+
+- Packagist updates from version tags on `master`; there is no GitHub Actions publish workflow and no static Packagist token.
+- Do not add a publish workflow for Packagist; tag updates are picked up by Packagist automatically (webhook/polling).
+
+## Version files
+
+- `composer.json` has no version field; the package version comes from the tag.
+- `CHANGELOG.md` — add the new version and dated summary
+- Tag format: `vX.Y.Z` (for example `v3.0.1`).
+
+## Release procedure
+
+1. Make code changes through a pull request to `master`; never push directly to a protected branch.
+2. Choose the semantic version bump (patch/minor/major) and update `CHANGELOG.md`.
+3. Open the PR and merge it through the normal review flow.
+4. As a repository admin, create and push tag `vX.Y.Z` on the merged commit (admin UI/API; non-admin git pushes are rejected by the tag ruleset).
+5. Optional: create a GitHub Release for that existing tag with notes from `CHANGELOG.md`.
+6. Verify the new version is live on Packagist (https://packagist.org/packages/gre/geoip) as the latest version; Packagist pickup may take a few minutes.
+
+## Permissions and boundaries
+
+- Creating tags and GitHub Releases requires repository admin rights because the `Protect release tags` ruleset blocks tag writes for non-admins.
+- A coding agent without admin credentials may prepare the version bump, changelog and release notes, but must stop after opening/merging the version PR and ask the owner/CTO to publish the tag or release. Never attempt to bypass the tag ruleset.
+- Do not add static registry tokens or weaken the workflow: OIDC trusted publishing is used, and `GREIP_TOKEN` is exposed only to the live-test step.
+- Do not change pinned action SHAs or exact runtime versions unless required; verify any new runtime version is available on the current GitHub `ubuntu-latest` runner before changing it.
